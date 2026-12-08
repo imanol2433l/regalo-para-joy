@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8e8ef">
+<title>Para Joy ♡</title>
+<style>
+:root{--rose:#c96f91;--rose2:#e8a9bd;--ink:#553d49;--muted:#876d79;--paper:#fffafc;--line:#f0dce5;--shadow:0 18px 55px rgba(119,65,89,.13)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:Georgia,"Times New Roman",serif;background:radial-gradient(ellipse at 10% 5%,#fff 0,transparent 32%),radial-gradient(ellipse at 90% 30%,#fcebf1 0,transparent 35%),linear-gradient(135deg,#fff9fb,#f9edf2 55%,#fff8fa);overflow-x:hidden}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.grain{position:fixed;inset:0;pointer-events:none;opacity:.13;z-index:-1;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E")}
+header{min-height:100svh;display:grid;place-items:center;padding:28px 18px;position:relative;perspective:1000px}
+.hero{width:min(880px,100%);text-align:center;padding:clamp(30px,7vw,76px) 22px;position:relative;border:1px solid #fff;background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(255,245,249,.7));border-radius:34px;box-shadow:0 35px 90px rgba(142,83,109,.16),inset 0 1px 0 #fff;transform:rotateX(2deg)}
+.eyebrow{font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#b87991}
+h1{font-size:clamp(58px,13vw,116px);font-weight:400;letter-spacing:-.06em;margin:15px 0 5px;color:#b85f83;text-shadow:0 8px 24px #e9bdcc}
+.subtitle{font-size:clamp(16px,3vw,21px);color:var(--muted);font-style:italic;margin:8px auto 28px;max-width:550px;line-height:1.6}
+.flower{font-size:32px;color:#d58da7;letter-spacing:12px}
+.primary,.secondary,.tiny{border:0;border-radius:999px;padding:14px 23px;background:linear-gradient(135deg,#c76f91,#df9ab1);color:white;box-shadow:0 10px 24px #dca5b988;transition:transform .2s,box-shadow .2s}
+.primary:hover,.secondary:hover,.tiny:hover{transform:translateY(-2px);box-shadow:0 14px 28px #dca5b9aa}
+.secondary{background:#fff;color:#a95d7d;border:1px solid var(--line);box-shadow:none}
+main{width:min(1020px,calc(100% - 32px));margin:auto;padding:15px 0 90px}
+section{margin:55px 0;scroll-margin-top:24px}
+.section-head{text-align:center;margin:0 auto 26px;max-width:680px}
+.kicker{font:600 10px system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#bd8299}
+h2{font-size:clamp(30px,6vw,48px);font-weight:400;letter-spacing:-.035em;margin:8px 0 12px;color:#9e5875}
+.section-head p{color:var(--muted);line-height:1.75;margin:0}
+.paper{background:rgba(255,255,255,.78);border:1px solid white;border-radius:26px;padding:clamp(22px,5vw,42px);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.paper:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(#f4c9d8,#c77b99);opacity:.8}
+.timeline{display:grid;gap:14px;position:relative}
+.memory{display:grid;grid-template-columns:54px 1fr;gap:16px;align-items:start;background:#fffafd;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 8px 22px rgba(128,75,98,.06)}
+.memory .num{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#f8e5ed;color:#b66786;font-size:18px}
+.memory h3{font-weight:400;font-size:21px;margin:0 0 6px;color:#9e5875}
+.memory p{margin:0;line-height:1.7;color:#735d68;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.flip-card{min-height:180px;perspective:900px;outline:none}
+.flip-inner{height:100%;min-height:180px;position:relative;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.75,.25,1)}
+.flip-card.flipped .flip-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;border:1px solid var(--line);padding:22px;background:linear-gradient(145deg,#fff,#fff5f8);box-shadow:0 12px 28px rgba(130,76,100,.09);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.face.back{transform:rotateY(180deg);background:linear-gradient(145deg,#fcebf1,#fff);align-items:center;text-align:center}
+.face .emoji{font-size:28px;margin-bottom:10px}
+.face h3{font-size:20px;font-weight:400;color:#a35e7b;margin:0 0 7px}
+.face p{font:14px/1.65 system-ui,sans-serif;color:#806b75;margin:0}
+.tap{font:10px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#bd849b;margin-top:14px}
+.gallery-tools{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0}
+#photoInput{display:none}
+.hint{text-align:center;color:#987d89;font:13px/1.6 system-ui,sans-serif;margin:10px auto 20px;max-width:620px}
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+.photo-card{perspective:1000px;min-width:0}
+.photo-card-inner{height:280px;position:relative;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.75,.25,1)}
+.photo-card.flipped .photo-card-inner{transform:rotateY(180deg)}
+.photo-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;overflow:hidden;background:white;border:1px solid #f0dce5;box-shadow:0 12px 30px rgba(110,65,85,.12)}
+.photo-face.front{display:flex;flex-direction:column}
+.photo-face.front img{width:100%;height:225px;object-fit:cover;background:#f8eaf0}
+.photo-label{padding:12px 14px;font:13px system-ui,sans-serif;color:#8e6577;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.photo-face.back{transform:rotateY(180deg);padding:20px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(145deg,#fff6f9,#f9e8ef)}
+.photo-face.back p{font:14px/1.65 system-ui,sans-serif;color:#765e69;white-space:pre-wrap;overflow:auto;max-height:180px}
+.photo-actions{display:flex;gap:8px;justify-content:center;margin-top:9px}
+.tiny{font:12px system-ui,sans-serif;padding:8px 13px;box-shadow:none}
+.tiny.light{background:#fff;color:#a65d7d;border:1px solid var(--line)}
+.empty{padding:32px 18px;text-align:center;border:1px dashed #e3b9c9;border-radius:18px;color:#987d89;font:14px/1.7 system-ui,sans-serif}
+.quote{font-size:clamp(19px,3vw,25px);line-height:1.8;text-align:center;color:#785867;font-style:italic}
+.letter{font-size:16px;line-height:1.95;color:#705965;white-space:pre-line}
+.letter strong{color:#a75f7d;font-weight:400}
+.envelope-wrap{text-align:center;padding:28px 10px}
+.envelope{width:min(320px,80vw);height:205px;margin:22px auto 18px;position:relative;cursor:pointer;perspective:800px;filter:drop-shadow(0 18px 18px #bd809544)}
+.env-body{position:absolute;inset:0;border-radius:12px;background:linear-gradient(145deg,#e9b4c7,#d98eaa);overflow:hidden}
+.env-body:before,.env-body:after{content:"";position:absolute;bottom:0;width:0;height:0;border-style:solid}
+.env-body:before{left:0;border-width:0 160px 120px 0;border-color:transparent transparent #f4cbd8 transparent}
+.env-body:after{right:0;border-width:120px 160px 0 0;border-color:#f8dce5 transparent transparent transparent}
+.env-flap{position:absolute;top:0;left:0;width:0;height:0;border-left:160px solid transparent;border-right:160px solid transparent;border-top:120px solid #f5d1dc;transform-origin:top;transition:transform .6s;z-index:3}
+.seal{position:absolute;z-index:4;left:50%;top:90px;transform:translateX(-50%);width:48px;height:48px;border-radius:50%;background:#b65f81;color:white;display:grid;place-items:center;font-size:22px;transition:opacity .3s}
+.envelope.open .env-flap{transform:rotateX(180deg);z-index:0}
+.envelope.open .seal{opacity:0}
+.final-letter{display:none;margin-top:25px;text-align:left;animation:rise .8s ease both}
+.final-letter.show{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+footer{text-align:center;color:#a58493;font:12px/1.7 system-ui,sans-serif;padding:25px 15px 55px}
+.petal{position:fixed;top:-30px;pointer-events:none;z-index:20;animation:fall linear forwards;color:#d98ca8}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(540deg);opacity:0}}
+.smallnote{font:12px/1.7 system-ui,sans-serif;color:#987d89;text-align:center;margin-top:18px}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.memory{grid-template-columns:42px 1fr;padding:15px;gap:12px}.memory .num{width:36px;height:36px}.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo-card-inner{height:235px}.photo-face.front img{height:185px}.photo-label{font-size:11px;padding:10px}.paper{border-radius:20px}section{margin:42px 0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<header id="inicio">
+  <div class="hero">
+    <div class="flower">✿ ♡ ✿</div>
+    <div class="eyebrow">Un pequeño universo hecho para ti</div>
+    <h1>Mi niña</h1>
+    <p class="subtitle">Para mi cachetoncita, mi vida, mi pequeñita…<br>mi pedacito de todo.</p>
+    <button class="primary" id="startBtn">Entrar a nuestro recuerdo ♡</button>
+    <p class="smallnote">Hecho con muchísimo cariño, para ti.</p>
+  </div>
+</header>
+<main>
+<section id="historia">
+  <div class="section-head"><div class="kicker">Capítulo uno</div><h2>Nuestra pequeña historia</h2><p>Desde aquellas primeras tonterías hasta todos esos días que quisiera volver a vivir contigo.</p></div>
+  <div class="paper timeline">
+    <article class="memory"><div class="num">♡</div><div><h3>La primera vez que nos vimos</h3><p>tú escapándote del hotel para verme y yo saliendo de mi casa a las 11 de la noche para encontrarte KASDKAS desde el principio haciendo de todo para poder vernos.</p></div></article>
+    <article class="memory"><div class="num">02</div><div><h3>Cuando te pedí que fueras mi novia</h3><p>Ese día en que por fin te pude decir mi novia. No sabes lo feliz que me hizo poder llamarte así.</p></div></article>
+    <article class="memory"><div class="num">03</div><div><h3>Tu segunda visita</h3><p>Volverte a tener cerquita fue demasiado bonito, y esta vez también estaba tu mamá. Me alegró muchísimo que volvieras.</p></div></article>
+    <article class="memory"><div class="num">04</div><div><h3>El anillo de promesa</h3><p>El anillito de Rapunzel que te regalé cuando llegaste por segunda vez. Lo hice con muchísimo cariño porque quería darte algo que significara mucho para los dos.</p></div></article>
+    <article class="memory"><div class="num">05</div><div><h3>Nuestros días juntitos</h3><p>Dormir abrazaditos, despertar y verte ahí conmigo, y hacer nuestro mini desayuno de arepa con queso y aguapanela. Qué cosa tan sencilla, pero cómo la disfruté.</p></div></article>
+    <article class="memory"><div class="num">06</div><div><h3>Un momento que guardo con mucho cariño</h3><p>Nuestra primera vez fue muy especial para mí. Nos reímos, también lloraste, y yo solo quería abrazarte, limpiarte las lagrimitas y agradecerte por la confianza que me diste. Es algo que recuerdo con muchísimo cariño.</p></div></article>
+    <article class="memory"><div class="num">07</div><div><h3>El último día juntos</h3><p>El día en que nos tocó despedirnos y volver a estar lejos. Me dio durísimo, pero ni por eso cambiaría todo lo que vivimos juntos.</p></div></article>
+  </div>
+</section>
+<section id="locuras">
+  <div class="section-head"><div class="kicker">Capítulo dos</div><h2>Cosas que solo nosotros entendemos</h2><p>Hay recuerdos que no necesitan explicación. Solo nosotros sabemos por qué dan tanta risa. Toca las tarjetas.</p></div>
+  <div class="grid">
+    <div class="flip-card" tabindex="0" role="button" aria-label="Voltear tarjeta: el cabezazo"><div class="flip-inner"><div class="face"><div class="emoji">💥</div><h3>El totazo</h3><p>Parecia de caricatura.</p><span class="tap">Toca para recordar ↻</span></div><div class="face back"><p>Y cómo olvidar el cabezazo que nos dimos porque pensamos que tu mamá se levantó JASJSD,  nogh amor, de verdad que a veces no coordinábamos ni para caminar</p></div></div></div>
+    <div class="flip-card" tabindex="0" role="button" aria-label="Voltear tarjeta: el pedo histórico"><div class="flip-inner"><div class="face"><div class="emoji">😭</div><h3>la pedorreta que te tiraste</h3><p>Se escucho hasta el amazonas.</p><span class="tap">Toca para recordar ↻</span></div><div class="face back"><p>Ese pedo suyo que contamino todo medellin todavía merece estar en esta página JASDASD, es que cómo se supone que nos vamos a olvidar de eso</p></div></div></div>
+    <div class="flip-card" tabindex="0" role="button" aria-label="Voltear tarjeta: las medias"><div class="flip-inner"><div class="face"><div class="emoji">🧦</div><h3>El dia que me hiciste oler esas pekuekas tuyas</h3><p>Eso olia a muerto amor</p><span class="tap">Toca para recordar ↻</span></div><div class="face back"><p>Cuando agarraste esas medias que olían horrible, llegaste y me las metiste en la boca. solo a usted se le ocurre hacer eso amor, me dejó sin olfato😭</p></div></div></div>
+    <div class="flip-card" tabindex="0" role="button" aria-label="Voltear tarjeta: los mocos"><div class="flip-inner"><div class="face"><div class="emoji">🤧</div><h3>Pura sazon nuestra</h3><p>Una confianza que nadie pidió presenciar</p><span class="tap">Toca para recordar ↻</span></div><div class="face back"><p>Cuando me diste un moco y yo te di uno a ti ASDJSDKJA qué nivel de confianza tan cuestionable el nuestro amor</p></div></div></div>
+    <div class="flip-card" tabindex="0" role="button" aria-label="Voltear tarjeta: TikToks"><div class="flip-inner"><div class="face"><div class="emoji">📱</div><h3>El golpe del mesón</h3><p>Todo por grabar unos TikToks.</p><span class="tap">Toca para recordar ↻</span></div><div class="face back"><p>Cuando por mi culpa te pegaste en el pie contra el mesón mientras hacíamos TikToks, Perdón, mi niña, casi la dejo cojeando ASDJSDKJA</p></div></div></div>
+    <div class="flip-card" tabindex="0" role="button" aria-label="Voltear tarjeta: la casa de Fortnite"><div class="flip-inner"><div class="face"><div class="emoji">🏡</div><h3>Tu casita de Fortnite</h3><p>Tu construcción preciosa y mi dedo traicionero.</p><span class="tap">Toca para recordar ↻</span></div><div class="face back"><p>Tu ahí toda juiciosa construyendo tu casita en creativo, y yo, por pura costumbre de dañar construcciones voy y oprimo el botón que destruye todo KASDJAS Y lo peor es que me dio demasiada risa. Perdón por tu casita, mi niña.</p></div></div></div>
+  </div>
+</section>
+<section id="primeros">
+  <div class="section-head"><div class="kicker">Capítulo tres</div><h2>Cuando apenas empezábamos</h2><p>Antes de todos los abrazos y los encuentros, también hubo detalles cursis, juegos y ganas de gustarnos.</p></div>
+  <div class="grid">
+    <div class="paper"><div class="flower">♡</div><h3 style="font-weight:400;color:#a35e7b">Nuestra época de TikTok</h3><p style="line-height:1.8;color:#765f6b">Cuando teníamos la misma foto de perfil y hasta nombres compartidos en TikTok JASDJASDJ qué cringe dabamos, pero en ese momento nos parecía lo más lindo del mundo.</p></div>
+    <div class="paper"><div class="flower">🐼</div><h3 style="font-weight:400;color:#a35e7b">Un osito para Joy</h3><p style="line-height:1.8;color:#765f6b">El dibujito del osito panda con su corazoncito, que decía «Te amo» abajo y «Para ti, Joy» arriba. Lo hice porque me gustabas mucho y quería tener un detallito contigo.</p></div>
+  </div>
+</section>
+<section id="amo">
+  <div class="section-head"><div class="kicker">Capítulo cuatro</div><h2>Las cosas que amo de ti</h2><p>No son solamente los grandes momentos. También eres tú, siendo tú.</p></div>
+  <div class="grid">
+    <div class="flip-card" tabindex="0" role="button" aria-label="Voltear tarjeta: tus loqueras"><div class="flip-inner"><div class="face"><div class="emoji">🦋</div><h3>Tus loqueras</h3><p>Cuando te pones hiperactiva y dices cualquier cosa.</p><span class="tap">Toca aquí ↻</span></div><div class="face back"><p>Me encanta cuando te da por hacer tus loqueras, cuando sales con cualquier cosa random y me haces reír sin siquiera intentarlo.</p></div></div></div>
+    <div class="flip-card" tabindex="0" role="button" aria-label="Voltear tarjeta: tus bailes"><div class="flip-inner"><div class="face"><div class="emoji">💃</div><h3>Tus bailes espontáneos</h3><p>Cuando empiezas a bailar de la nada.</p><span class="tap">Toca aquí ↻</span></div><div class="face back"><p>Cuando de la nada te pones a bailar como si nadie te estuviera viendo ASHDHASD, me encanta que seas así de espontánea.</p></div></div></div>
+    <div class="flip-card" tabindex="0" role="button" aria-label="Voltear tarjeta: tu canto"><div class="flip-inner"><div class="face"><div class="emoji">🎤</div><h3>Cuando cantas</h3><p>La lluvia ya sabe lo que se viene.</p><span class="tap">Toca aquí ↻</span></div><div class="face back"><p>Cuando te pones a cantar y yo te digo que vas a hacer llover JASJDJA ya sabes que te molesto, pero me gusta escucharte.</p></div></div></div>
+    <div class="flip-card" tabindex="0" role="button" aria-label="Voltear tarjeta: nuestras series y juegos"><div class="flip-inner"><div class="face"><div class="emoji">🎮</div><h3>Nuestro tiempo juntos</h3><p>Dragon Ball, Fortnite y La Rosa de Guadalupe.</p><span class="tap">Toca aquí ↻</span></div><div class="face back"><p>Me encanta hacer esas cosas contigo: ver Dragon Ball, jugar Fortnite o terminar viendo La Rosa de Guadalupe. Cualquier plan me encanta si es contigo.</p></div></div></div>
+  </div>
+  <p class="smallnote">Y sí: también están las bromas de que estás bizquita, de que estás negra como el carbón y todas esas molestias cariñosas que solo tienen sentido entre nosotros. ♡</p>
+</section>
+<section id="despedida">
+  <div class="section-head"><div class="kicker">Capítulo cinco</div><h2>El día que volvimos a separarnos</h2><p>Hay despedidas que duelen porque los días compartidos se habían vuelto parte de uno.</p></div>
+  <div class="paper">
+    <p class="quote">«No solamente te ibas tú. También extrañaba todo lo que había empezado a vivir contigo».</p>
+    <p class="letter">Cuando llegó el momento de despedirnos, sentí un vacío que todavía me cuesta explicar. Era como si de repente me hubieran quitado una parte de mi vida.
+
+No solo te ibas tú; también se iban los abrazos, los besitos, tus caricias, tus mimos y esos buenos días que tanto me gustaba tener contigo.
+
+Yo ya me había acostumbrado a tenerte cerquita, a sentirme acompañado, a agarrarte la mano y saber que estabas ahí conmigo. Y de un momento a otro, otra vez nos tocaba estar lejos.
+
+Extrañaba incluso las pequeñas costumbres que habíamos creado sin darnos cuenta. Esas cosas que parecían tan sencillas, pero que significaban muchísimo para mí.
+
+Sentí como si nuestra conexión, que por unos días había podido sentir tan cerca, tuviera que volver a atravesar kilómetros.
+
+Y aunque me dio durísimo despedirme, no cambiaría ni uno solo de esos momentos. Si me tocara volver a vivirlos sabiendo que después te voy a extrañar así, lo haría mil veces.
+
+Porque esos días contigo se quedaron conmigo. Y aunque nos tocara volver a separarnos, todo lo que vivimos sigue siendo de las cosas más bonitas que me han pasado.</p>
+  </div>
+</section>
+<section id="fotos">
+  <div class="section-head"><div class="kicker">Nuestro álbum</div><h2>Un pedacito de nosotros</h2><p>Estas fotos son tuyas y mías. Cada una puede guardar unas palabras que quieras dejarle.</p></div>
+  <div class="gallery-tools">
+    <label class="primary" for="photoInput">＋ Añadir fotos</label>
+    <input id="photoInput" type="file" accept="image/*" multiple>
+    <button class="secondary" id="clearPhotos" type="button">Vaciar álbum</button>
+  </div>
+  <p class="hint">Puedes elegir varias fotografías a la vez y seguir añadiendo más después. Toca una tarjeta para descubrir su mensaje. Las fotos se guardan en este navegador de este dispositivo; si abres el archivo en otro dispositivo, tendrás que volver a agregarlas allí.</p>
+  <div id="photoGrid" class="photo-grid"></div>
+  <div id="emptyGallery" class="empty">Todavía no hay fotografías en nuestro álbum.<br>Añade todas las que quieras. ♡</div>
+</section>
+<section id="final">
+  <div class="section-head"><div class="kicker">La última sorpresa</div><h2>Quiero volver a tenerte aquí</h2><p>Hay algo que quiero decirte, mi niña.</p></div>
+  <div class="paper envelope-wrap">
+    <p style="color:#8d6c7a;line-height:1.7">Toca el sobre para abrir tu última carta.</p>
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Abrir carta final">
+      <div class="env-body"></div><div class="env-flap"></div><div class="seal">♡</div>
+    </div>
+    <button class="secondary" id="openLetter" type="button">Abrir mi carta ♡</button>
+    <div class="final-letter" id="finalLetter">
+      <p class="letter">Mi niña, si te tuviera aquí al frente en este momento, lo primero que haría sería mirarte y decirte lo hermosa que estás. Estás igualita o incluso más hermosa que el día en que te fuiste.
+
+Te diría cuánto te amo, cuánto me hiciste falta y cuánto extrañé cada cosita tuya: tus besos, tus caricias, tus cachetitos, esos ojitos tan hermosos y esa forma tuya de agarrarme la mano y tenerme pegadito a ti.
+
+Quiero volver a agarrarte la mano y esta vez no tener que soltarla para despedirme. Quiero verte sonreír, escucharte hablar, verte cocinar, hacer tus loqueras y compartir hasta los días más normales contigo. Quiero vivir esas cositas a tu lado, pero sin tener que contar los días para volver a verte.
+
+Quiero que sigas caminando a mi lado, que sigamos creciendo juntos y que nos falten muchísimos recuerdos por vivir.
+
+Te daría un abrazo tan grande que te dejaría sin aire JASDJAS. Uno de esos abrazos en los que quisiera recuperar todo el tiempo que estuvimos separados.
+
+Y seguramente terminaría llorando, porque no tienes idea de lo mucho que te amo y de lo feliz que me hace imaginar un futuro en el que pueda despertar y encontrarte a mi lado.
+
+Mi cachetoncita, sos mi niña, mi pequeñita, mi pedacito de todo. Gracias por existir, por llegar a mi vida y por dejarme compartir la mía con contigo.
+
+Te amo con toda mi alma, con todo mi corazón y con todo lo que soy. Y todavía me muero de ganas de vivir muchísimas cosas bonitas contigo.
+
+<strong>Feliz cumpleaños, mi niña. Ojalá este sea uno de muchísimos cumpleaños que todavía nos esperan. ♡</strong></p>
+      <div style="text-align:center;margin-top:25px"><div class="flower">✿ ♡ ✿</div><p style="font-size:20px;color:#a65e7d;font-style:italic">Con todo mi amor.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>Hecho para Joy, con recuerdos que no caben en una sola página. ♡<br>Un regalo pequeño para alguien inmensamente especial.</footer>
+<script>
+(() => {
+  "use strict";
+  const $ = (s, root=document) => root.querySelector(s);
+  const $$ = (s, root=document) => [...root.querySelectorAll(s)];
+  const startBtn = $("#startBtn");
+  startBtn.addEventListener("click", () => $("#historia").scrollIntoView({behavior:"smooth"}));
+
+  function toggleCard(card){
+    card.classList.toggle("flipped");
+    card.setAttribute("aria-pressed", card.classList.contains("flipped") ? "true" : "false");
+  }
+  $$(".flip-card").forEach(card => {
+    card.addEventListener("click", () => toggleCard(card));
+    card.addEventListener("keydown", e => {
+      if(e.key === "Enter" || e.key === " "){ e.preventDefault(); toggleCard(card); }
+    });
+  });
+
+  const DB_NAME = "joy-memory-album";
+  const STORE = "photos";
+  let dbPromise;
+  function openDB(){
+    if(!("indexedDB" in window)) return Promise.reject(new Error("IndexedDB no disponible"));
+    if(dbPromise) return dbPromise;
+    dbPromise = new Promise((resolve,reject) => {
+      const req = indexedDB.open(DB_NAME,1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if(!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE,{keyPath:"id",autoIncrement:true});
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error || new Error("No se pudo abrir el álbum"));
+    });
+    return dbPromise;
+  }
+  async function getAllPhotos(){
+    const db = await openDB();
+    return new Promise((resolve,reject) => {
+      const tx = db.transaction(STORE,"readonly");
+      const req = tx.objectStore(STORE).getAll();
+      req.onsuccess = () => resolve(req.result || []);
+      req.onerror = () => reject(req.error);
+    });
+  }
+  async function addPhoto(record){
+    const db = await openDB();
+    return new Promise((resolve,reject) => {
+      const tx = db.transaction(STORE,"readwrite");
+      const req = tx.objectStore(STORE).add(record);
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+  async function updatePhoto(record){
+    const db = await openDB();
+    return new Promise((resolve,reject) => {
+      const tx = db.transaction(STORE,"readwrite");
+      const req = tx.objectStore(STORE).put(record);
+      req.onsuccess = () => resolve();
+      req.onerror = () => reject(req.error);
+    });
+  }
+  async function deletePhoto(id){
+    const db = await openDB();
+    return new Promise((resolve,reject) => {
+      const tx = db.transaction(STORE,"readwrite");
+      const req = tx.objectStore(STORE).delete(id);
+      req.onsuccess = () => resolve();
+      req.onerror = () => reject(req.error);
+    });
+  }
+  async function clearAll(){
+    const db = await openDB();
+    return new Promise((resolve,reject) => {
+      const tx = db.transaction(STORE,"readwrite");
+      const req = tx.objectStore(STORE).clear();
+      req.onsuccess = () => resolve();
+      req.onerror = () => reject(req.error);
+    });
+  }
+  const grid = $("#photoGrid"), empty = $("#emptyGallery"), input = $("#photoInput");
+  function renderPhoto(record){
+  const card = document.createElement("article");
+  card.className = "photo-card";
+
+  const inner = document.createElement("div");
+  inner.className = "photo-card-inner";
+
+  const front = document.createElement("div");
+  front.className = "photo-face front";
+
+  const img = document.createElement("img");
+  img.src = record.src;
+  img.alt = record.title;
+
+  const label = document.createElement("div");
+  label.className = "photo-label";
+  label.textContent = record.title;
+
+  front.append(img,label);
+
+  const back = document.createElement("div");
+  back.className = "photo-face back";
+
+  const message = document.createElement("p");
+  message.textContent = record.message;
+
+  back.append(message);
+  inner.append(front,back);
+  card.append(inner);
+
+  card.addEventListener("click", () => {
+    card.classList.toggle("flipped");
+  });
+
+  grid.append(card);
+}
+  function updateEmpty(){ empty.style.display = grid.children.length ? "none" : "block"; }
+  const photos = [
+  { src: "fotos/foto1.jpg", title: "♡", message: "A veces me pongo a pensar en lo bonito que es tenerte en mi vida y simplemente me da mucha felicidad." },
+  { src: "fotos/foto2.png", title: "♡", message: "Ojalá pudieras verte aunque sea un momento con mis ojos, para que entiendas lo increíble que eres para mí." },
+  { src: "fotos/foto3.jpg", title: "♡", message: "No sé cómo explicarlo, pero tienes una forma de hacer que hasta mis días más normales sean especiales." },
+  { src: "fotos/foto4.jpg", title: "♡", message: "Si volviera a empezar desde cero, me seguirían haciendo ilusión todas las posibilidades de encontrarte." },
+  { src: "fotos/foto5.jpg", title: "♡", message: "Me encanta que seas tú. No una versión distinta, no alguien perfecta, simplemente tú." },
+  { src: "fotos/foto6.jpg", title: "♡", message: "Quiero seguir conociéndote, incluso esas partes de ti que todavía no me has mostrado." },
+  { src: "fotos/foto7.jpg", title: "♡", message: "No tienes idea de cuántas veces consigues sacarme una sonrisa sin siquiera intentarlo." },
+  { src: "fotos/foto8.jpg", title: "♡", message: "Espero poder acompañarte en muchísimas etapas de tu vida y verte cumplir todo lo que sueñas." },
+  { src: "fotos/foto9.jpg", title: "♡", message: "Hay algo muy bonito en saber que, entre tantas personas en el mundo, tengo la suerte de quererte a ti." },
+  { src: "fotos/foto10.jpg", title: "♡", message: "Me pareces preciosa, pero creo que lo que más me gusta de ti es todo eso que te hace ser quien eres." },
+  { src: "fotos/foto11.jpg", title: "♡", message: "Quiero que nunca sientas que tienes que cambiar algo de ti para merecer todo el cariño que te tengo." },
+  { src: "fotos/foto12.jpg", title: "♡", message: "Aunque no siempre encuentre las palabras correctas, nunca me faltan motivos para quererte." },
+  { src: "fotos/foto13.jpg", title: "♡", message: "La distancia podrá hacer que algunas cosas sean más difíciles, pero no cambia lo mucho que significas para mí." },
+  { src: "fotos/foto14.jpg", title: "♡", message: "Me hace ilusión pensar en todas las cosas que todavía nos quedan por compartir." },
+  { src: "fotos/foto15.jpg", title: "♡", message: "Gracias por dejarme conocer tu mundo, por ser tan tú y por hacerme un espacio en él." },
+  { src: "fotos/foto16.jpg", title: "♡", message: "Si algo tengo claro es que quiero seguir eligiéndote y construyendo cosas bonitas contigo, poquito a poquito." }
+];
+
+async function refreshGallery(){
+  grid.replaceChildren();
+
+  const shuffled = [...photos].sort(() => Math.random() - 0.5);
+  shuffled.forEach(renderPhoto);
+
+  updateEmpty();
+}
+  input.addEventListener("change", async () => {
+    const files = [...(input.files || [])].filter(f => f.type.startsWith("image/"));
+    if(!files.length) return;
+    let added = 0;
+    for(const file of files){
+      try {
+        const blob = await compressImage(file);
+        await addPhoto({blob,title:file.name.replace(/\.[^.]+$/,"").slice(0,70),message:"Un recuerdo que quiero guardar contigo. ♡",createdAt:Date.now()});
+        added++;
+      } catch(err) {
+        console.error(err);
+        alert("No se pudo guardar una de las fotos. Puede ser demasiado grande o el almacenamiento estar lleno.");
+      }
+    }
+    await refreshGallery();
+    if(added) alert(added === 1 ? "Tu foto ya está en el álbum. ♡" : `Se añadieron ${added} fotografías al álbum. ♡`);
+    input.value = "";
+  });
+  function compressImage(file){
+    return new Promise((resolve,reject) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const max = 1800, scale = Math.min(1,max/Math.max(img.width,img.height));
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.max(1,Math.round(img.width*scale));
+          canvas.height = Math.max(1,Math.round(img.height*scale));
+          const ctx = canvas.getContext("2d");
+          if(!ctx) throw new Error("Canvas no disponible");
+          ctx.drawImage(img,0,0,canvas.width,canvas.height);
+          canvas.toBlob(blob => { URL.revokeObjectURL(url); blob ? resolve(blob) : reject(new Error("No se pudo procesar la imagen")); },"image/jpeg",.86);
+        } catch(e){ URL.revokeObjectURL(url); reject(e); }
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Imagen no válida")); };
+      img.src = url;
+    });
+  }
+  $("#clearPhotos").addEventListener("click", async () => {
+    if(!grid.children.length) return;
+    if(!confirm("¿Seguro que quieres borrar todas las fotografías de este álbum?")) return;
+    try { await clearAll(); await refreshGallery(); }
+    catch { alert("No se pudo vaciar el álbum."); }
+  });
+  refreshGallery();
+
+  const envelope = $("#envelope"), finalLetter = $("#finalLetter");
+  function openLetter(){
+    envelope.classList.add("open");
+    finalLetter.classList.add("show");
+    $("#openLetter").textContent = "Tu carta está abierta ♡";
+    $("#openLetter").disabled = true;
+    petals();
+    setTimeout(() => finalLetter.scrollIntoView({behavior:"smooth",block:"center"}),250);
+  }
+  envelope.addEventListener("click",openLetter);
+  envelope.addEventListener("keydown",e => { if(e.key==="Enter"||e.key===" "){e.preventDefault();openLetter();} });
+  $("#openLetter").addEventListener("click",openLetter);
+  function petals(){
+    const symbols=["✿","♡","❀","·"];
+    for(let i=0;i<28;i++){
+      const p=document.createElement("span");
+      p.className="petal";p.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+      p.style.left=Math.random()*100+"vw";
+      p.style.setProperty("--drift",(Math.random()*180-90)+"px");
+      p.style.animationDuration=(4+Math.random()*4)+"s";
+      p.style.fontSize=(12+Math.random()*15)+"px";
+      document.body.append(p);
+      setTimeout(()=>p.remove(),8500);
+    }
+  }
+})();
+</script>
+</body>
+</html>
